@@ -9,20 +9,24 @@ import (
 func main(){
 
 	
-	//args := os.Args[1:]
-	// if len(args) != 2{
-	// 	return
-	// }
+	args := os.Args[1:]
+	//if the no arguments provided or more than one
+	if len(args) != 1{
+		return
+	}
 	input := os.Args[1]
 	
-	//read file
+	//read banner file
 	data , err := os.ReadFile("standard")
 	if err != nil{
 		fmt.Println("Error reading file", err)
 		return
 	}
 	
+	//split banner file by newline
 	lines := strings.Split(string(data), "\n")
+
+	//split banner file by newline
 	Inputlines := strings.Split(input, "\\n")
 	
 	//fmt.Println(Inputlines)
@@ -41,7 +45,4 @@ func main(){
 			fmt.Println()
 		}
 	}
-
-
-
 }
